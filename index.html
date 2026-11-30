@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Benchmark de E-mails Reais & Novo E-mail MRKA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f2ee;
+      --card: #ffffff;
+      --ink: #191817;
+      --txt: #4f4c47;
+      --muted: #827e78;
+      --teal: #008c95;
+      --teal-light: #e5f4f5;
+      --teal-dark: #006066;
+      --border: #e0ddd5;
+      --soft: #e8e6df;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 120px;
+    }
+
+    .wrap {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .header {
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: 5px 12px;
+      border-radius: 99px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    h1 {
+      color: var(--ink);
+      font-size: 34px;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.6px;
+      margin-bottom: 8px;
+    }
+    .lead {
+      font-size: 15.5px;
+      color: var(--txt);
+      max-width: 960px;
+      line-height: 1.55;
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 6px;
+      background: var(--soft);
+      padding: 6px;
+      border-radius: 99px;
+      margin: 24px 0 32px;
+      overflow-x: auto;
+      width: fit-content;
+      max-width: 100%;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      padding: 10px 22px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--txt);
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+
+    .strip-col {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .strip-col:hover {
+      box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+    }
+
+    .col-header {
+      padding: 16px 18px;
+      background: #faf9f6;
+      border-bottom: 1px solid var(--border);
+    }
+    .col-brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .col-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+    .col-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .action-bar {
+      padding: 8px 18px;
+      background: #fdfdfc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    .btn-action {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .btn-action:hover {
+      background: var(--bg);
+    }
+    .btn-action.primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .full-email-view {
+      padding: 16px;
+      background: #f7f6f2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .full-email-view img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .col-notes {
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .note-heading {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .note-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .note-list li {
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding-left: 14px;
+      position: relative;
+    }
+    .note-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--teal);
+      font-weight: bold;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 22px 26px;
+      margin-bottom: 24px;
+    }
+    .panel h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .panel p {
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(18, 17, 16, 0.88);
+      z-index: 99999;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-wrap {
+      max-width: 760px;
+      width: 100%;
+      position: relative;
+      margin: auto;
+    }
+    .modal-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      display: block;
+    }
+    .modal-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      background: #fff;
+      color: #000;
+      border: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100000;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="header">
+    <span class="eyebrow">MRKA · Benchmark de E-mails 100% Reais & Novo E-mail MRKA</span>
+    <h1>E-mails Reais de Marcas de Beleza & Autocuidado</h1>
+    <p class="lead">
+      Peças reais extraídas na íntegra diretamente das caixas de entrada e bases de dados oficiais das marcas.
+    </p>
+  </div>
+
+  <!-- MENU TOGGLE -->
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="openTab(event, 'tab-br')">Marcas Brasileiras (E-mails Reais)</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-estrangeiras')">Marcas Estrangeiras (E-mails Reais)</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-mrka')">Novo E-mail MRKA (Proposta)</button>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 1. ABA: MARCAS BRASILEIRAS REAIS -->
+  <!-- ========================================== -->
+  <div id="tab-br" class="tab-pane active">
+
+    <div class="panel" style="border-left: 4px solid var(--teal); background: #ffffff;">
+      <h2>E-mails Brasileiros Extraídos Diretamente da Caixa de Entrada</h2>
+      <p style="color:#555; margin-top:6px;">
+        Peças reais recebidas no Brasil de <strong>Mascavo</strong> (RD Station), <strong>Guava Skin</strong> (Klaviyo), <strong>Hey Mu</strong> (D2C) e <strong>Mantecorp Skincare</strong> (Salesforce Marketing Cloud), cobrindo réguas completas de carrinho abandonado, prova social com antes x depois, recuperação de favoritos, rotina de cuidados e boas-vindas.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <!-- 1. MASCAVO CARRINHO ABANDONADO (REAL) -->
+      <div class="strip-col" style="border-top: 3px solid #8c5b3e;">
+        <div class="col-header">
+          <div class="col-brand" style="color:#8c5b3e;">Mascavo · Carrinho Abandonado Real</div>
+          <div class="col-title">Tem um cupom exclusivo para seu carrinho</div>
+          <div class="col-meta">RD Station Marketing · E-mail real recebido (Step 3 Repique)</div>
+        </div>
+        <div class="action-bar">
+          <a class="btn-action primary" href="emails-html/mascavo-carrinho-abandonado.html" target="_blank">Abrir HTML Real</a>
+          <button class="btn-action" onclick="showModal('screenshots/mascavo-carrinho-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/mascavo-carrinho-full.png" alt="Mascavo Carrinho Abandonado" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Conteúdo & Copy Real Mascavo</div>
+          <ul class="note-list">
+            <li><strong>Assunto:</strong> "Tem um cupom exclusivo para seu carrinho".</li>
+            <li><strong>Pré-header:</strong> "Não deixe escapar e garanta já seus favoritos."</li>
+            <li><strong>Conteúdo Central:</strong> Fotografia acolhedora em tons terrosos da linha de maquiagem e chamada direta: <em>"VOCÊ GANHOU 5% OFF para finalizar sua compra"</em> com botão COMPRAR para o carrinho.</li>
+            <li><strong>Rodapé de Benefícios:</strong> Frete grátis acima de R$ 199 para Sul e Sudeste, desconto na primeira compra, entrega expressa e canal oficial de WhatsApp e SAC.</li>
+            <li><strong>Régua Identificada:</strong> Passo 3 da automação Mascavo (<code>carrinho-abandonado_emkt_repique_step3</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. GUAVA SKIN CARRINHO & ESCASSEZ (REAL) -->
+      <div class="strip-col" style="border-top: 3px solid #7a9a3b;">
+        <div class="col-header">
+          <div class="col-brand" style="color:#7a9a3b;">Guava Skin · Carrinho & Escassez Real</div>
+          <div class="col-title">ÚLTIMA CHANCE</div>
+          <div class="col-meta">Klaviyo D2C · Recebido em 30/11 às 13:10</div>
+        </div>
+        <div class="action-bar">
+          <a class="btn-action primary" style="background:#7a9a3b;" href="emails-html/guava-ultima-chance.html" target="_blank">Abrir HTML Real</a>
+          <button class="btn-action" onclick="showModal('screenshots/guava-ultima-chance-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/guava-ultima-chance-full.png" alt="Guava Skin Última Chance" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Conteúdo & Copy Real Guava</div>
+          <ul class="note-list">
+            <li><strong>Assunto:</strong> "ÚLTIMA CHANCE".</li>
+            <li><strong>Pré-header:</strong> "o seu presente vai expirar, guavalover!".</li>
+            <li><strong>Mecânica:</strong> "Guavalover, só passando pra lembrar que seu presente ainda está aqui! 15% OFF EM TODO O SITE com o cupom 15GUAVA".</li>
+            <li><strong>Vitrine:</strong> Galeria em grade de 2 colunas com Lip Oil, Caneta Lip Tint, Pincel 4 em 1 e Lip Combo com botão COMPRAR individual.</li>
+            <li><strong>Pilares no Rodapé:</strong> Envio rápido para todo Brasil, 5% de cashback na próxima compra e produtos multifuncionais.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. GUAVA SKIN PROVA SOCIAL & ANTES E DEPOIS (REAL) -->
+      <div class="strip-col" style="border-top: 3px solid #7a9a3b;">
+        <div class="col-header">
+          <div class="col-brand" style="color:#7a9a3b;">Guava Skin · Prova Social Real</div>
+          <div class="col-title">Antes x Depois Guava</div>
+          <div class="col-meta">Klaviyo D2C · Recebido em 29/11 às 13:07</div>
+        </div>
+        <div class="action-bar">
+          <a class="btn-action primary" style="background:#7a9a3b;" href="emails-html/guava-antes-depois.html" target="_blank">Abrir HTML Real</a>
+          <button class="btn-action" onclick="showModal('screenshots/guava-antes-depois-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/guava-antes-depois-full.png" alt="Guava Skin Antes e Depois" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Conteúdo & Copy Real Guava</div>
+          <ul class="note-list">
+            <li><strong>Assunto:</strong> "Antes x Depois Guava".</li>
+            <li><strong>Pré-header:</strong> "a make que ressalta sua beleza".</li>
+            <li><strong>Visual:</strong> Comparativo de impacto lado a lado "SEM GUAVA" vs "COM GUAVA".</li>
+            <li><strong>Prova Social:</strong> 4 depoimentos reais de clientes verificadas com 5 estrelas ("Carolina", "Karla Flor", "Celia", "Andrea") + "+250K PESSOAS USAM E AMAM A GUAVA".</li>
+            <li><strong>Pilar Conceitual:</strong> "O que faz a Guava diferente?" (rotina mais rápida, fórmulas com ativos de skincare, makes multifuncionais).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. HEY MU RECUPERAÇÃO DE FAVORITOS (REAL) -->
+      <div class="strip-col" style="border-top: 3px solid #f2994a;">
+        <div class="col-header">
+          <div class="col-brand" style="color:#e67e22;">Hey Mu · Recuperação de Favoritos Real</div>
+          <div class="col-title">Acabou… e agora?</div>
+          <div class="col-meta">D2C Brasileira · Recebido em 30/11 às 13:15</div>
+        </div>
+        <div class="action-bar">
+          <a class="btn-action primary" style="background:#e67e22;" href="emails-html/heymu-acabou-e-agora.html" target="_blank">Abrir HTML Real</a>
+          <button class="btn-action" onclick="showModal('screenshots/heymu-acabou-e-agora-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/heymu-acabou-e-agora-full.png" alt="Hey Mu Favoritos" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Conteúdo & Copy Real Hey Mu</div>
+          <ul class="note-list">
+            <li><strong>Assunto:</strong> "Acabou… e agora?".</li>
+            <li><strong>Pré-header:</strong> "a Black encerrou, mas o seu desejo não precisa esperar."</li>
+            <li><strong>Tom de Voz:</strong> Conversa íntima com a comunidade ("Fala, MuuuFriend! A nossa Black Friday terminou e os preços voltaram ao normal. Se você chegou tarde ou deixou passar na correria, a gente entende...").</li>
+            <li><strong>Mecânica:</strong> Botão "GARANTIR OS MEUS FAVORITOS" seguido de vitrine escalonada de kits (2un, 4un e 8un).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. MASCAVO ESCASSEZ & BRINDE FÍSICO (REAL) -->
+      <div class="strip-col" style="border-top: 3px solid #8c5b3e;">
+        <div class="col-header">
+          <div class="col-brand" style="color:#8c5b3e;">Mascavo · Escassez com Brinde Real</div>
+          <div class="col-title">Último dia: 50% OFF + brinde especial!</div>
+          <div class="col-meta">RD Station Marketing · Recebido em 29/11 às 15:04</div>
+        </div>
+        <div class="action-bar">
+          <a class="btn-action primary" style="background:#8c5b3e;" href="emails-html/mascavo-ultimo-dia-50off.html" target="_blank">Abrir HTML Real</a>
+          <button class="btn-action" onclick="showModal('screenshots/mascavo-ultimo-dia-50off-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/mascavo-ultimo-dia-50off-full.png" alt="Mascavo Brinde" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Conteúdo & Copy Real Mascavo</div>
+          <ul class="note-list">
+            <li><strong>Assunto:</strong> "Último dia: 50% OFF + brinde especial!".</li>
+            <li><strong>Alavanca de AOV:</strong> "GANHE ESPONJA BIG PRECISION em compras a partir de R$199. CUPOM: ESPONJA".</li>
+            <li><strong>Direção Visual:</strong> Fotografia editorial premium destacando o brinde com acabamento de alta qualidade.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6. MANTECORP CARRINHO -->
+
+      <!-- 3. MANTECORP CARRINHO -->
+      <div class="strip-col" style="border-top: 3px solid #1a1918;">
+        <div class="col-header">
+          <div class="col-brand">Mantecorp Skincare · Carrinho Abandonado Real</div>
+          <div class="col-title">Vem cuidar de você. Finaliza seu carrinho</div>
+          <div class="col-meta">Salesforce Marketing Cloud · E-mail real recebido</div>
+        </div>
+        <div class="action-bar">
+          <a class="btn-action primary" href="emails-html/mantecorp-carrinho.html" target="_blank">Abrir HTML Real</a>
+          <button class="btn-action" onclick="showModal('screenshots/mantecorp-carrinho-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/mantecorp-carrinho-full.png" alt="Mantecorp Carrinho" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Conteúdo & Copy Real Mantecorp</div>
+          <ul class="note-list">
+            <li><strong>Assunto:</strong> "Vem cuidar de você. Finaliza seu carrinho".</li>
+            <li><strong>Abertura:</strong> "Preparamos uma seleção especial dos seus produtos favoritos para você não deixar o autocuidado de lado."</li>
+            <li><strong>Incentivo:</strong> Cupom MANT5OFF para 5% de desconto imediato.</li>
+            <li><strong>Régua de Confiança:</strong> Frete rápido, até 6x sem juros e acúmulo de pontos no clube.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. MANTECORP ROTINA -->
+      <div class="strip-col" style="border-top: 3px solid #1a1918;">
+        <div class="col-header">
+          <div class="col-brand">Mantecorp Skincare · Rotina de Cuidados Real</div>
+          <div class="col-title">Confira o ritual completo de cuidados com a sua pele</div>
+          <div class="col-meta">Salesforce Marketing Cloud · E-mail real recebido</div>
+        </div>
+        <div class="action-bar">
+          <a class="btn-action primary" href="emails-html/mantecorp-rotina.html" target="_blank">Abrir HTML Real</a>
+          <button class="btn-action" onclick="showModal('screenshots/mantecorp-rotina-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/mantecorp-rotina-full.png" alt="Mantecorp Rotina" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Conteúdo & Copy Real Mantecorp</div>
+          <ul class="note-list">
+            <li><strong>Assunto:</strong> Ritual de tratamento em 3 etapas clínicas.</li>
+            <li><strong>Formato:</strong> Cards de produtos numerados por ordem de aplicação matinal e noturna.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. GUAVA SKIN BOAS-VINDAS -->
+      <div class="strip-col" style="border-top: 3px solid #f2994a;">
+        <div class="col-header">
+          <div class="col-brand" style="color:#d35400;">Guava Skin · Boas-Vindas Real</div>
+          <div class="col-title">Boas-vindas, Guavalover!</div>
+          <div class="col-meta">Klaviyo D2C · E-mail real recebido</div>
+        </div>
+        <div class="action-bar">
+          <a class="btn-action primary" href="emails-html/guava-welcome.html" target="_blank">Abrir HTML Real</a>
+          <button class="btn-action" onclick="showModal('screenshots/guava-welcome-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/guava-welcome-full.png" alt="Guava Skin Boas-Vindas" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Conteúdo & Copy Real Guava</div>
+          <ul class="note-list">
+            <li><strong>Assunto:</strong> "Boas-vindas, Guavalover!".</li>
+            <li><strong>Entrega de cupom:</strong> Código GUAVA10 com botão nativo de copiar e aplicar.</li>
+            <li><strong>Vitrine:</strong> Galeria em 2 colunas com produtos multifuncionais.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6. GUAVA SKIN AVALIAÇÃO PÓS-VENDA -->
+      <div class="strip-col" style="border-top: 3px solid #f2994a;">
+        <div class="col-header">
+          <div class="col-brand" style="color:#d35400;">Guava Skin · Pós-Venda Real</div>
+          <div class="col-title">Leticia, você tem 2 minutinhos?</div>
+          <div class="col-meta">Judge.me / Klaviyo · E-mail real recebido</div>
+        </div>
+        <div class="action-bar">
+          <a class="btn-action primary" href="emails-html/guava-review.html" target="_blank">Abrir HTML Real</a>
+          <button class="btn-action" onclick="showModal('screenshots/guava-review-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/guava-review-full.png" alt="Guava Skin Review" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Conteúdo & Copy Real Guava</div>
+          <ul class="note-list">
+            <li><strong>Assunto:</strong> "Leticia, você tem 2 minutinhos?".</li>
+            <li><strong>Mecânica:</strong> Avaliação interativa de 5 estrelas diretamente no corpo do e-mail.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. ABA: MARCAS ESTRANGEIRAS REAIS -->
+  <!-- ========================================== -->
+  <div id="tab-estrangeiras" class="tab-pane">
+
+    <div class="panel" style="border-left: 4px solid var(--ink); background: #ffffff;">
+      <h2>E-mails Reais de Marcas Internacionais de Beleza & Self-Care</h2>
+      <p style="color:#555; margin-top:6px;">
+        Arquivos completos de campanhas internacionais de referência para a MRKA.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <!-- 1. SPOTLIGHT ORAL CARE -->
+      <div class="strip-col">
+        <div class="col-header">
+          <div class="col-brand">Spotlight Oral Care · Smile Care Real</div>
+          <div class="col-title">The Beauty Oral Care Brand that everyone's talking about!</div>
+          <div class="col-meta">Oral care posicionado como cosmético de luxo</div>
+        </div>
+        <div class="action-bar">
+          <button class="btn-action primary" onclick="showModal('screenshots/spotlight-oral-care-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/spotlight-oral-care-full.png" alt="Spotlight Oral Care" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Decisões Visuais & Conteúdo</div>
+          <ul class="note-list">
+            <li>Posiciona o cuidado bucal como ritual de beleza e clareamento cosmético.</li>
+            <li>Foco visual na escova sônica e nas tiras de tratamento.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. RHODE -->
+      <div class="strip-col">
+        <div class="col-header">
+          <div class="col-brand">Rhode (Hailey Bieber) · Lip Care Real</div>
+          <div class="col-title">welcome to the world of rhode</div>
+          <div class="col-meta">Benchmark direto do Peptide Lip Balm</div>
+        </div>
+        <div class="action-bar">
+          <button class="btn-action primary" onclick="showModal('screenshots/rhode-welcome-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/rhode-welcome-full.png" alt="Rhode Skin" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Decisões Visuais & Conteúdo</div>
+          <ul class="note-list">
+            <li>Zero desconto apelativo: foca em estética, pertencimento e textura.</li>
+            <li>Fotografia sensorial dos lábios e da fórmula cremosa em alta definição.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. GLOSSIER -->
+      <div class="strip-col">
+        <div class="col-header">
+          <div class="col-brand">Glossier · Onboarding Real</div>
+          <div class="col-title">Welcome to Glossier. Here's 10% off</div>
+          <div class="col-meta">Boas-vindas com cupom claro e vitrine de entrada</div>
+        </div>
+        <div class="action-bar">
+          <button class="btn-action primary" onclick="showModal('screenshots/glossier-welcome-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/glossier-welcome-full.png" alt="Glossier Welcome" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Decisões Visuais & Conteúdo</div>
+          <ul class="note-list">
+            <li>Layout arejado com espaçamento generoso e tipografia limpa.</li>
+            <li>Entrega imediata do benefício de 10% OFF com código simples de copiar.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. FUTUREWISE -->
+      <div class="strip-col">
+        <div class="col-header">
+          <div class="col-brand">Futurewise · Lip Treatment Real</div>
+          <div class="col-title">LIP SLUG 101</div>
+          <div class="col-meta">Educação e rotina de tratamento labial</div>
+        </div>
+        <div class="action-bar">
+          <button class="btn-action primary" onclick="showModal('screenshots/futurewise-lipslug-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/futurewise-lipslug-full.png" alt="Futurewise Lip Slug" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Decisões Visuais & Conteúdo</div>
+          <ul class="note-list">
+            <li>Guia educativo dividido em 3 passos para lábios hidratados.</li>
+            <li>Tipografia moderna focada em resultados perceptíveis.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. ILIA BEAUTY -->
+      <div class="strip-col">
+        <div class="col-header">
+          <div class="col-brand">Ilia Beauty · Pós-Venda Real</div>
+          <div class="col-title">How to Use Your New Multi-Stick</div>
+          <div class="col-meta">Tutorial pós-compra de alta conversão</div>
+        </div>
+        <div class="action-bar">
+          <button class="btn-action primary" onclick="showModal('screenshots/ilia-multistick-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/ilia-multistick-full.png" alt="Ilia Beauty Tutorial" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Decisões Visuais & Conteúdo</div>
+          <ul class="note-list">
+            <li>Disparado no pós-compra para ensinar a aplicação exata do produto.</li>
+            <li>Dicas práticas de aplicação para reduzir suporte e aumentar recompra.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6. SOFT SERVICES -->
+      <div class="strip-col">
+        <div class="col-header">
+          <div class="col-brand">Soft Services · Luxo Sensorial Real</div>
+          <div class="col-title">Now serving: warm gestures</div>
+          <div class="col-meta">Direção de arte editorial sofisticada</div>
+        </div>
+        <div class="action-bar">
+          <button class="btn-action primary" onclick="showModal('screenshots/soft-services-luxury-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/soft-services-luxury-full.png" alt="Soft Services" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Decisões Visuais & Conteúdo</div>
+          <ul class="note-list">
+            <li>Fotografia de estúdio com iluminação lateral dramática e objetos de arte.</li>
+            <li>Textos com espaçamento amplo e fontes com forte personalidade.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 3. ABA: NOVO E-MAIL MRKA -->
+  <!-- ========================================== -->
+  <div id="tab-mrka" class="tab-pane">
+
+    <div class="panel" style="border-left: 4px solid var(--teal); background: #ffffff;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+        <div>
+          <span class="eyebrow" style="background:#e6f4f5; color:#008c95; margin-bottom:6px;">Estratégia & Execução · MRKA</span>
+          <h2 style="font-size:24px; margin-top:4px;">Duas Sugestões de E-mail de Alto Padrão para a MRKA</h2>
+          <p style="max-width:880px; margin-top:6px; color:#555; font-size:14.5px; line-height:1.55;">
+            Duas abordagens de design e copy desenvolvidas a partir dos benchmarks reais: a <strong>Sugestão 1 (Editorial & Ritual)</strong> focada em autocuidado e design limpo (Rhode + Mascavo), e a <strong>Sugestão 2 (Ciência & Prova Social)</strong> focada em quebra de objeções e comparativo visual (Guava + Boka).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO ESTRATÉGICO: A RÉGUA EM 3 TEMPOS (APRENDIZADO DAS MARCAS NACIONAIS) -->
+    <div class="panel" style="background:#ffffff; border:1px solid #e0deda; margin-bottom:28px;">
+      <div class="eyebrow" style="color:var(--teal);">Estratégia Recomendada para Carrinho Abandonado</div>
+      <h3 style="font-size:19px; margin:6px 0 12px; color:var(--ink);">A Régua de Retenção da Beleza Brasileira Adaptada para a MRKA</h3>
+      <p style="font-size:14px; color:#555; line-height:1.6; max-width:960px; margin-bottom:18px;">
+        A análise direta das caixas de entrada revelou que marcas como Mascavo e Mantecorp não dependem de um único disparo. Elas operam uma sequência progressiva em três momentos distintos, calibrando lembrete, remoção de atrito e escassez final. Para a MRKA, essa estrutura preserva a margem e o tom premium do Alec sem queimar preço logo no primeiro contato.
+      </p>
+
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px;">
+        
+        <!-- TEMPO 1 -->
+        <div style="background:#faf9f6; border:1px solid #e5e3de; border-top:3px solid var(--teal); border-radius:6px; padding:18px;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--teal); margin-bottom:6px;">Tempo 1 · 2h a 4h após abandono</div>
+          <h4 style="font-size:15.5px; color:var(--ink); margin-bottom:8px;">Lembrete Suave & Preservação</h4>
+          <p style="font-size:13px; color:#555; line-height:1.5; margin-bottom:12px;">
+            <strong>Assunto:</strong> seu momento de cuidado ficou por aqui<br>
+            <strong>Foco de Copy:</strong> Smile Care como autocuidado. O produto guardado aguarda a cliente, sem pressão de venda agressiva.
+          </p>
+          <div style="font-size:12px; background:#ffffff; border:1px solid #eae8e3; border-radius:4px; padding:10px; color:#666;">
+            <strong>Aplicação:</strong> Sugestão 1 (Editorial & Ritual). Card dinâmico em 6x sem juros + WhatsApp direto.<br>
+            <strong>Referência:</strong> Mantecorp e Mascavo.
+          </div>
+        </div>
+
+        <!-- TEMPO 2 -->
+        <div style="background:#faf9f6; border:1px solid #e5e3de; border-top:3px solid #b89b72; border-radius:6px; padding:18px;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#8c6d46; margin-bottom:6px;">Tempo 2 · 24h após abandono</div>
+          <h4 style="font-size:15.5px; color:var(--ink); margin-bottom:8px;">Quebra de Objeções & Garantia</h4>
+          <p style="font-size:13px; color:#555; line-height:1.5; margin-bottom:12px;">
+            <strong>Assunto:</strong> por que trocar a escova comum pelo ritual sônico mrka?<br>
+            <strong>Foco de Copy:</strong> Eliminar o medo da compra online. Comparativo visual de tecnologia e foco nos 30 dias de teste com devolução garantida.
+          </p>
+          <div style="font-size:12px; background:#ffffff; border:1px solid #eae8e3; border-radius:4px; padding:10px; color:#666;">
+            <strong>Aplicação:</strong> Sugestão 2 (Ciência & Prova Social). Tabela comparativa e reviews reais.<br>
+            <strong>Referência:</strong> Guava Skin (Antes x Depois) e Boka.
+          </div>
+        </div>
+
+        <!-- TEMPO 3 -->
+        <div style="background:#faf9f6; border:1px solid #e5e3de; border-top:3px solid #1a1918; border-radius:6px; padding:18px;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#1a1918; margin-bottom:6px;">Tempo 3 · 48h a 72h após abandono</div>
+          <h4 style="font-size:15.5px; color:var(--ink); margin-bottom:8px;">Escassez Real & Liberação</h4>
+          <p style="font-size:13px; color:#555; line-height:1.5; margin-bottom:12px;">
+            <strong>Assunto:</strong> seu carrinho será liberado hoje<br>
+            <strong>Foco de Copy:</strong> Fechamento elegante. O kit reservado e as condições especiais serão devolvidos ao estoque geral.
+          </p>
+          <div style="font-size:12px; background:#ffffff; border:1px solid #eae8e3; border-radius:4px; padding:10px; color:#666;">
+            <strong>Mecânica:</strong> Chamada única com botão de retorno direto ao checkout. Fim do fluxo para não saturar a base.<br>
+            <strong>Referência:</strong> Mascavo (Step 3 repique "Tem um cupom exclusivo para seu carrinho").
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SEÇÃO: AS DUAS SUGESTÕES DE E-MAIL LADO A LADO -->
+    <div class="panel" style="background:#faf9f6; margin-top:28px;">
+      <h2>Visualização das Duas Sugestões de E-mail para a MRKA</h2>
+      <p style="color:#666; margin-top:4px;">Duas propostas com identidade visual Instrument Sans oficial, botões em pílula, fotografia autêntica da marca e sem setas diagonais.</p>
+    </div>
+
+    <div class="gallery-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom:36px;">
+
+      <!-- SUGESTÃO 1 -->
+      <div class="strip-col" style="border: 2px solid var(--teal); box-shadow:0 8px 32px rgba(0,140,149,0.12);">
+        <div class="col-header" style="background:#eaf6f7;">
+          <div class="col-brand" style="color:var(--teal);">Sugestão 1 · Editorial & Ritual de Autocuidado</div>
+          <div class="col-title" style="color:#004f55;">seu momento de cuidado ficou por aqui</div>
+          <div class="col-meta" style="color:#007178;">Inspiração Rhode + Mascavo · Foco em Estética & Self-Care</div>
+        </div>
+        <div class="action-bar" style="background:#eaf6f7;">
+          <a class="btn-action primary" style="background:var(--teal);" href="mrka-sugestao-1-ritual-editorial.html" target="_blank">Abrir Código HTML</a>
+          <button class="btn-action" onclick="showModal('screenshots/mrka-sugestao-1-ritual-editorial-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/mrka-sugestao-1-ritual-editorial-full.png" alt="MRKA Sugestão 1" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Destaques da Sugestão 1</div>
+          <ul class="note-list">
+            <li><strong>Fotografia Editorial Imersiva:</strong> Foto de estúdio da modelo com a escova MRKA, conectando o sorriso ao autocuidado diário (skincare).</li>
+            <li><strong>Card Dinâmico Modular:</strong> Imagem com fundo transparente do Kit Ritual Completo e destaque do valor em 6x de R$ 64,83 sem juros.</li>
+            <li><strong>Botão em Pílula Oficial:</strong> Formato pílula (`border-radius: 60px`) com texto em caixa alta "RETOMAR MEU RITUAL".</li>
+            <li><strong>Canal de Atendimento:</strong> Link direto para o WhatsApp da marca para resolver dúvidas de dentes sensíveis ou prazo de frete.</li>
+            <li><strong>Régua de Confiança:</strong> 30 dias de teste de sorriso, 6x sem juros e envio rastreado.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SUGESTÃO 2 -->
+      <div class="strip-col" style="border: 2px solid #004f55; box-shadow:0 8px 32px rgba(0,79,85,0.12);">
+        <div class="col-header" style="background:#e6f0f1;">
+          <div class="col-brand" style="color:#004f55;">Sugestão 2 · Ciência & Prova Social</div>
+          <div class="col-title" style="color:#003438;">por que trocar a escova comum pelo ritual sônico mrka?</div>
+          <div class="col-meta" style="color:#005e66;">Inspiração Guava Skin + Boka · Foco em Quebra de Objeções</div>
+        </div>
+        <div class="action-bar" style="background:#e6f0f1;">
+          <a class="btn-action primary" style="background:#004f55;" href="mrka-sugestao-2-prova-comparativo.html" target="_blank">Abrir Código HTML</a>
+          <button class="btn-action" onclick="showModal('screenshots/mrka-sugestao-2-prova-comparativo-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/mrka-sugestao-2-prova-comparativo-full.png" alt="MRKA Sugestão 2" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Destaques da Sugestão 2</div>
+          <ul class="note-list">
+            <li><strong>Macro Close-up da Tecnologia:</strong> Imagem em alta definição das cerdas cônicas ultra-macias demonstradas na mão.</li>
+            <li><strong>Tabela Comparativa Visual (Inspirada no Antes x Depois da Guava):</strong> Contraste direto entre a Escova Manual Comum (300 mov/min, atrito agressivo, pasta áspera) vs. Ritual Sônico MRKA (38.000 vibrações, cerdas cônicas macias, nano-hidroxiapatita).</li>
+            <li><strong>Prova Social com 5 Estrelas:</strong> Cards de clientes reais comprovando a eliminação da sensibilidade dentária e sensação de consultório.</li>
+            <li><strong>Garantia Incondicional de 30 Dias:</strong> Caixa em destaque assegurando devolução de 100% do valor caso a pessoa não se adapte.</li>
+            <li><strong>Botão de Decisão:</strong> "EXPERIMENTAR POR 30 DIAS" eliminando qualquer risco de compra.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COMPARATIVO LADO A LADO: MRKA ATUAL VS MRKA NOVO -->
+    <div class="panel" style="background:#faf9f6; margin-top:24px;">
+      <h2>Comparativo de Evolução: Peça Atual vs. Novo Template Modular</h2>
+      <p style="color:#666; margin-top:4px;">Diferença entre a peça atual montada em imagem contínua única versus o novo formato com texto nativo, cards de produtos e canal de atendimento.</p>
+    </div>
+
+    <div class="gallery-grid" style="grid-template-columns: repeat(2, 1fr);">
+
+      <!-- PEÇA ATUAL -->
+      <div class="strip-col">
+        <div class="col-header">
+          <div class="col-brand">MRKA Atual · Campanha Institucional</div>
+          <div class="col-title">o ritual completo para o seu sorriso</div>
+          <div class="col-meta">Imagem contínua única · Sem interatividade</div>
+        </div>
+        <div class="action-bar">
+          <a class="btn-action primary" href="emails-html/mrka-ritual-completo.html" target="_blank">Abrir HTML Atual</a>
+          <button class="btn-action" onclick="showModal('screenshots/mrka-ritual-completo-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/mrka-ritual-completo-full.png" alt="MRKA Atual" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Pontos de Atenção da Peça Atual</div>
+          <ul class="note-list">
+            <li>Construído em imagem pesada que pode ir para a aba de promoções ou spam.</li>
+            <li>Texto não é selecionável nem acessível por leitores de tela.</li>
+            <li>Sem botões diretos de ação por produto e sem canal de tira-dúvidas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- NOVA PROPOSTA -->
+      <div class="strip-col" style="border: 2px solid var(--teal);">
+        <div class="col-header" style="background:#eaf6f7;">
+          <div class="col-brand" style="color:var(--teal);">MRKA Nova Proposta · Carrinho Modular</div>
+          <div class="col-title" style="color:#004f55;">seu momento de cuidado ficou por aqui</div>
+          <div class="col-meta" style="color:#007178;">HTML Nativo · Texto Vivo · Botões Reais</div>
+        </div>
+        <div class="action-bar" style="background:#eaf6f7;">
+          <a class="btn-action primary" style="background:var(--teal);" href="mrka-email-exemplo.html" target="_blank">Abrir Novo HTML</a>
+          <button class="btn-action" onclick="showModal('screenshots/mrka-email-exemplo-full.png')">Tela Cheia</button>
+        </div>
+        <div class="full-email-view">
+          <img src="screenshots/mrka-email-exemplo-full.png" alt="MRKA Novo E-mail" onclick="showModal(this.src)">
+        </div>
+        <div class="col-notes">
+          <div class="note-heading">Vantagens do Novo Formato</div>
+          <ul class="note-list">
+            <li>100% responsivo e modular com tipografia Instrument Sans oficial.</li>
+            <li>Card dinâmico do produto que busca automaticamente o item abandonado.</li>
+            <li>Link de atendimento direto no WhatsApp para resolver dúvidas de frete ou pagamento.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<div id="imageModal" class="modal" onclick="closeModal()">
+  <button class="modal-close" onclick="closeModal()">&times;</button>
+  <div class="modal-wrap" onclick="event.stopPropagation()">
+    <img id="modalImg" src="" alt="Ampliação do e-mail">
+  </div>
+</div>
+
+<script>
+  function openTab(evt, tabName) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabName).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+
+  function showModal(src) {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImg');
+    modalImg.src = src;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('imageModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>
